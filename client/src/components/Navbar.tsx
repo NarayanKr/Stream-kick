@@ -18,7 +18,7 @@ export function Navbar() {
 
             <div className="hidden md:flex items-center gap-6 ml-4">
               <Link 
-                href="/" 
+                href="/schedule" 
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-schedule"
               >
