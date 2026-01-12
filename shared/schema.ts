@@ -7,6 +7,8 @@ export const matches = pgTable("matches", {
   id: serial("id").primaryKey(),
   homeTeam: text("home_team").notNull(),
   awayTeam: text("away_team").notNull(),
+  homeLogo: text("home_logo"),
+  awayLogo: text("away_logo"),
   startTime: timestamp("start_time").notNull(),
   competition: text("competition").notNull(),
   status: text("status").notNull().default("scheduled"), // scheduled, live, finished

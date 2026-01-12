@@ -95,6 +95,7 @@ export async function registerRoutes(
     await storage.createMatch({
         homeTeam: "Juventus",
         awayTeam: "AC Milan",
+        homeLogo: "/images/juventus.jpg",
         startTime: tomorrow,
         competition: "Serie A",
         status: "scheduled"
