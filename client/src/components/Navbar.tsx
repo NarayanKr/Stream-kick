@@ -6,7 +6,7 @@ export function Navbar() {
     <nav className="border-b border-border/40 bg-background/50 backdrop-blur-xl sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
+          <div className="flex items-center gap-6">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="bg-gradient-to-tr from-primary to-emerald-400 p-2 rounded-lg group-hover:scale-110 transition-transform duration-200">
                 <Tv2 className="h-6 w-6 text-white" />
@@ -15,6 +15,16 @@ export function Navbar() {
                 PitchSide
               </span>
             </Link>
+
+            <div className="hidden md:flex items-center gap-6 ml-4">
+              <Link 
+                href="/" 
+                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                data-testid="link-schedule"
+              >
+                Schedule
+              </Link>
+            </div>
           </div>
           
           <div className="flex items-center gap-4">
