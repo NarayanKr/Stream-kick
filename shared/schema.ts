@@ -5,12 +5,13 @@ import { relations } from "drizzle-orm";
 
 export const matches = pgTable("matches", {
   id: serial("id").primaryKey(),
+  sportType: text("sport_type").notNull().default("Football"), // Football, Cricket, F1, etc.
   homeTeam: text("home_team").notNull(),
   awayTeam: text("away_team").notNull(),
   homeLogo: text("home_logo"),
   awayLogo: text("away_logo"),
   startTime: timestamp("start_time").notNull(),
-  competition: text("competition").notNull(),
+  competition: text("competition").notNull(), // Tournament / league
   status: text("status").notNull().default("scheduled"), // scheduled, live, finished
 });
 

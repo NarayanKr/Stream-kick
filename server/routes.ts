@@ -101,6 +101,7 @@ export async function registerRoutes(
     tomorrow.setDate(tomorrow.getDate() + 1);
 
     const m1 = await storage.createMatch({
+        sportType: "Football",
         homeTeam: "Real Madrid",
         awayTeam: "Barcelona",
         startTime: tomorrow,
@@ -109,6 +110,7 @@ export async function registerRoutes(
     });
 
     const m2 = await storage.createMatch({
+        sportType: "Football",
         homeTeam: "Manchester City",
         awayTeam: "Liverpool",
         startTime: today,
@@ -117,6 +119,7 @@ export async function registerRoutes(
     });
 
     await storage.createMatch({
+        sportType: "Football",
         homeTeam: "Bayern Munich",
         awayTeam: "Dortmund",
         startTime: tomorrow,
@@ -126,6 +129,7 @@ export async function registerRoutes(
 
     // Additional Matches
     await storage.createMatch({
+        sportType: "Football",
         homeTeam: "Arsenal",
         awayTeam: "Chelsea",
         startTime: new Date(today.getTime() + 2 * 60 * 60 * 1000), // Live soon
@@ -134,6 +138,7 @@ export async function registerRoutes(
     });
 
     await storage.createMatch({
+        sportType: "Football",
         homeTeam: "Juventus",
         awayTeam: "AC Milan",
         homeLogo: "/images/juventus.jpg",
@@ -143,6 +148,7 @@ export async function registerRoutes(
     });
 
     const psgMatch = await storage.createMatch({
+        sportType: "Football",
         homeTeam: "PSG",
         awayTeam: "Marseille",
         startTime: today,
@@ -171,6 +177,7 @@ export async function registerRoutes(
     });
 
     await storage.createMatch({
+        sportType: "Football",
         homeTeam: "Inter Milan",
         awayTeam: "Napoli",
         startTime: new Date(today.getTime() + 24 * 60 * 60 * 1000),
@@ -179,11 +186,31 @@ export async function registerRoutes(
     });
 
     await storage.createMatch({
+        sportType: "Football",
         homeTeam: "Tottenham",
         awayTeam: "Newcastle",
         startTime: new Date(today.getTime() + 48 * 60 * 60 * 1000),
         competition: "Premier League",
         status: "scheduled"
+    });
+
+    // New non-football matches
+    await storage.createMatch({
+        sportType: "Cricket",
+        homeTeam: "India",
+        awayTeam: "Australia",
+        startTime: tomorrow,
+        competition: "ICC Champions Trophy",
+        status: "scheduled"
+    });
+
+    await storage.createMatch({
+        sportType: "F1",
+        homeTeam: "Monaco Grand Prix",
+        awayTeam: "Qualifying",
+        startTime: today,
+        competition: "Formula 1",
+        status: "live"
     });
 
     await storage.createStream({
