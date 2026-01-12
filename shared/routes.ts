@@ -29,7 +29,9 @@ export const api = {
     create: {
       method: 'POST' as const,
       path: '/api/matches/:id/streams',
-      input: insertStreamSchema.omit({ matchId: true }),
+      input: insertStreamSchema.omit({ matchId: true }).extend({
+        embedCode: z.string().optional()
+      }),
       responses: {
         201: z.custom<typeof streams.$inferSelect>(),
         400: errorSchemas.validation,

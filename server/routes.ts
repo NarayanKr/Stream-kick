@@ -142,12 +142,32 @@ export async function registerRoutes(
         status: "scheduled"
     });
 
-    await storage.createMatch({
+    const psgMatch = await storage.createMatch({
         homeTeam: "PSG",
         awayTeam: "Marseille",
         startTime: today,
         competition: "Ligue 1",
         status: "live"
+    });
+
+    await storage.createStream({
+        matchId: psgMatch.id,
+        streamerName: "ESPN",
+        url: "https://StreamSports99.website",
+        embedCode: `<div style="max-width:800px;margin:0 auto;font-family:system-ui,sans-serif;">
+  <div style="background:#1a1a2e;padding:12px 16px;border-radius:8px 8px 0 0;border:1px solid #333;border-bottom:none;">
+    <h3 style="margin:0;color:#fff;font-size:16px;">ESPN - Live Stream</h3>
+  </div>
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:0 0 8px 8px;border:1px solid #333;border-top:none;">
+    <iframe src="https://cdn-live.tv/api/v1/channels/player/?name=ESPN&code=us&user=cdnlivetv&plan=free" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen allow="autoplay;encrypted-media;picture-in-picture"></iframe>
+  </div>
+  <div style="background:#1a1a2e;padding:8px 16px;border-radius:0 0 8px 8px;border:1px solid #333;border-top:none;text-align:center;">
+    <a href="https://StreamSports99.website" target="_blank" style="color:#22c55e;text-decoration:none;font-size:12px;">Powered by StreamSports99</a>
+  </div>
+</div>`,
+        quality: "1080p",
+        adIntrusiveness: "Low",
+        language: "English"
     });
 
     await storage.createMatch({

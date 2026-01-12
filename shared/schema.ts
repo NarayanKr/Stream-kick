@@ -19,6 +19,7 @@ export const streams = pgTable("streams", {
   matchId: integer("match_id").notNull(),
   streamerName: text("streamer_name").notNull(),
   url: text("url").notNull(),
+  embedCode: text("embed_code"),
   quality: text("quality").notNull(), // 720p, 1080p, 4k
   adIntrusiveness: text("ad_intrusiveness").notNull(), // Low, Medium, High
   language: text("language").notNull().default("English"),

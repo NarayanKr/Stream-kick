@@ -29,7 +29,7 @@ export class DatabaseStorage implements IStorage {
     return newMatch;
   }
 
-  async createStream(stream: InsertStream): Promise<Stream> {
+  async createStream(stream: InsertStream & { embedCode?: string }): Promise<Stream> {
     const [newStream] = await db.insert(streams).values(stream).returning();
     return newStream;
   }
