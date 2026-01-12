@@ -75,11 +75,52 @@ export async function registerRoutes(
         status: "live"
     });
 
-     await storage.createMatch({
+    await storage.createMatch({
         homeTeam: "Bayern Munich",
         awayTeam: "Dortmund",
         startTime: tomorrow,
         competition: "Bundesliga",
+        status: "scheduled"
+    });
+
+    // Additional Matches
+    await storage.createMatch({
+        homeTeam: "Arsenal",
+        awayTeam: "Chelsea",
+        startTime: new Date(today.getTime() + 2 * 60 * 60 * 1000), // Live soon
+        competition: "Premier League",
+        status: "scheduled"
+    });
+
+    await storage.createMatch({
+        homeTeam: "Juventus",
+        awayTeam: "AC Milan",
+        startTime: tomorrow,
+        competition: "Serie A",
+        status: "scheduled"
+    });
+
+    await storage.createMatch({
+        homeTeam: "PSG",
+        awayTeam: "Marseille",
+        startTime: today,
+        competition: "Ligue 1",
+        status: "live"
+    });
+
+    await storage.createMatch({
+        homeTeam: "Inter Milan",
+        awayTeam: "Napoli",
+        startTime: new Date(today.getTime() + 24 * 60 * 60 * 1000),
+        competition: "Serie A",
+        status: "scheduled"
+    });
+
+    await storage.createMatch({
+        homeTeam: "Tottenham",
+        awayTeam: "Newcastle",
+        startTime: new Date(today.getTime() + 48 * 60 * 60 * 1000),
+        competition: "Premier League",
         status: "scheduled"
     });
 
