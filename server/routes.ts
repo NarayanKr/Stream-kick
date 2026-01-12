@@ -5,6 +5,10 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 import { insertStreamSchema } from "@shared/schema";
 
+import { Resend } from "resend";
+
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -31,13 +35,23 @@ export async function registerRoutes(
     try {
       const { name, email, message } = req.body;
       
-      // Since this is a restricted environment, we log it and send a success response.
-      // In a real app, you would use an email service here.
       console.log(`FEEDBACK RECEIVED from ${name} (${email}): ${message}`);
-      console.log(`WOULD SEND TO: sumanarayan42@gmail.com`);
+
+      if (resend) {
+        await resend.emails.send({
+          from: "onboarding@resend.dev",
+          to: "sumanarayan42@gmail.com",
+          subject: `New Feedback from ${name}`,
+          text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+        });
+        console.log("Email sent via Resend");
+      } else {
+        console.log("RESEND_API_KEY not found, email not sent");
+      }
 
       res.status(200).json({ message: "Feedback sent successfully" });
     } catch (e) {
+      console.error("Feedback error:", e);
       res.status(500).json({ message: "Failed to process feedback" });
     }
   });
