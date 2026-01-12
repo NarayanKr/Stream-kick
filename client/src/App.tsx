@@ -10,6 +10,8 @@ import Feedback from "@/pages/Feedback";
 import MatchDetails from "@/pages/MatchDetails";
 import NotFound from "@/pages/not-found";
 
+import { ThemeProvider } from "@/hooks/use-theme";
+
 function Router() {
   return (
     <Switch>
@@ -26,10 +28,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Router />
-        <Toaster />
-      </TooltipProvider>
+      <ThemeProvider>
+        <TooltipProvider>
+          <Router />
+          <Toaster />
+        </TooltipProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

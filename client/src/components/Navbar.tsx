@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Tv2 } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   return (
@@ -42,6 +43,7 @@ export function Navbar() {
           </div>
           
           <div className="flex items-center gap-4">
+            <ThemeToggle />
             <a 
               href="https://github.com" 
               target="_blank"
