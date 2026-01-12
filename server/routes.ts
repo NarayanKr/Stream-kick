@@ -1,16 +1,115 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import type { Server } from "http";
 import { storage } from "./storage";
+import { api } from "@shared/routes";
+import { z } from "zod";
+import { insertStreamSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get(api.matches.list.path, async (req, res) => {
+    const matches = await storage.getMatches();
+    res.json(matches);
+  });
+
+  app.get(api.matches.get.path, async (req, res) => {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(404).json({ message: "Invalid ID" });
+
+    const match = await storage.getMatch(id);
+    if (!match) return res.status(404).json({ message: "Match not found" });
+    res.json(match);
+  });
+
+  app.post(api.streams.create.path, async (req, res) => {
+    const matchId = parseInt(req.params.id);
+    if (isNaN(matchId)) return res.status(400).json({ message: "Invalid Match ID" });
+
+    try {
+        // We need to inject matchId into the body or validate it separate
+        // The schema in shared/routes expects input without matchId, but storage needs it.
+        const input = api.streams.create.input.parse(req.body);
+        const stream = await storage.createStream({ ...input, matchId });
+        res.status(201).json(stream);
+    } catch (e) {
+        if (e instanceof z.ZodError) {
+            return res.status(400).json({ message: e.errors[0].message });
+        }
+        res.status(500).json({ message: "Internal Server Error" });
+    }
+  });
+
+    app.post(api.streams.vote.path, async (req, res) => {
+        const id = parseInt(req.params.id);
+        if (isNaN(id)) return res.status(400).json({ message: "Invalid ID" });
+
+        const { increment } = req.body;
+        const stream = await storage.voteStream(id, increment);
+        if (!stream) return res.status(404).json({ message: "Stream not found" });
+        res.json(stream);
+    });
+
+  // Seed data
+  const matches = await storage.getMatches();
+  if (matches.length === 0) {
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const m1 = await storage.createMatch({
+        homeTeam: "Real Madrid",
+        awayTeam: "Barcelona",
+        startTime: tomorrow,
+        competition: "La Liga",
+        status: "scheduled"
+    });
+
+    const m2 = await storage.createMatch({
+        homeTeam: "Manchester City",
+        awayTeam: "Liverpool",
+        startTime: today,
+        competition: "Premier League",
+        status: "live"
+    });
+
+     await storage.createMatch({
+        homeTeam: "Bayern Munich",
+        awayTeam: "Dortmund",
+        startTime: tomorrow,
+        competition: "Bundesliga",
+        status: "scheduled"
+    });
+
+    await storage.createStream({
+        matchId: m1.id,
+        streamerName: "StreamKing",
+        url: "https://example.com/stream1",
+        quality: "1080p",
+        adIntrusiveness: "Low",
+        language: "English"
+    });
+
+    await storage.createStream({
+        matchId: m1.id,
+        streamerName: "SoccerLive",
+        url: "https://example.com/stream2",
+        quality: "720p",
+        adIntrusiveness: "Medium",
+        language: "Spanish"
+    });
+
+    await storage.createStream({
+        matchId: m2.id,
+        streamerName: "EPLFan",
+        url: "https://example.com/stream3",
+        quality: "4k",
+        adIntrusiveness: "High",
+        language: "English"
+    });
+  }
 
   return httpServer;
 }
