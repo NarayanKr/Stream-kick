@@ -31,6 +31,13 @@ export function Navbar() {
               >
                 Status
               </Link>
+              <Link 
+                href="/feedback" 
+                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                data-testid="link-feedback"
+              >
+                Feedback
+              </Link>
             </div>
           </div>
           

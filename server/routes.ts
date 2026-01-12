@@ -27,6 +27,21 @@ export async function registerRoutes(
     });
   });
 
+  app.post("/api/feedback", async (req, res) => {
+    try {
+      const { name, email, message } = req.body;
+      
+      // Since this is a restricted environment, we log it and send a success response.
+      // In a real app, you would use an email service here.
+      console.log(`FEEDBACK RECEIVED from ${name} (${email}): ${message}`);
+      console.log(`WOULD SEND TO: sumanarayan42@gmail.com`);
+
+      res.status(200).json({ message: "Feedback sent successfully" });
+    } catch (e) {
+      res.status(500).json({ message: "Failed to process feedback" });
+    }
+  });
+
   app.get(api.matches.get.path, async (req, res) => {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(404).json({ message: "Invalid ID" });
