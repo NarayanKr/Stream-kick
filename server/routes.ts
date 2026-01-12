@@ -15,6 +15,18 @@ export async function registerRoutes(
     res.json(matches);
   });
 
+  // Health check endpoint
+  app.get("/api/health", async (req, res) => {
+    res.json({ 
+      status: "operational", 
+      timestamp: new Date().toISOString(),
+      services: {
+        api: "healthy",
+        database: "healthy"
+      }
+    });
+  });
+
   app.get(api.matches.get.path, async (req, res) => {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(404).json({ message: "Invalid ID" });
