@@ -30,7 +30,18 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <TooltipProvider>
-          <Router />
+          <div className="flex flex-col min-h-screen">
+            <div className="flex-1">
+              <Router />
+            </div>
+            <footer className="border-t border-border/40 bg-background/50 backdrop-blur-xl py-4">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span className="text-[10px] font-medium text-primary uppercase tracking-widest leading-none">
+                  Keep in mind we are in beta!
+                </span>
+              </div>
+            </footer>
+          </div>
           <Toaster />
         </TooltipProvider>
       </ThemeProvider>
