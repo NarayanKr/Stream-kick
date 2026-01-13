@@ -154,6 +154,42 @@ export async function registerRoutes(
         language: "German"
     });
 
+    await storage.createStream({
+        matchId: m3.id,
+        streamerName: "SportZone",
+        url: "https://sportzone.su/match/stuttgart-vs-eintracht-frankfurt-2026-01-13",
+        quality: "1080p",
+        adIntrusiveness: "Medium",
+        language: "German"
+    });
+
+    await storage.createStream({
+        matchId: m3.id,
+        streamerName: "PawaStreams",
+        url: "https://pawastreams.net/stuttgart-vs-frankfurt/96946/",
+        quality: "720p",
+        adIntrusiveness: "Low",
+        language: "English"
+    });
+
+    await storage.createStream({
+        matchId: m3.id,
+        streamerName: "ESPN SportsBizz 1",
+        url: "https://espnsportsbizz.blogspot.com/2026/01/blog-post.html",
+        quality: "1080p",
+        adIntrusiveness: "Low",
+        language: "English"
+    });
+
+    await storage.createStream({
+        matchId: m3.id,
+        streamerName: "MutStreams",
+        url: "https://espnsportsbizz.blogspot.com/2026/01/welcome-to-mutstreams2.html",
+        quality: "1080p",
+        adIntrusiveness: "Low",
+        language: "English"
+    });
+
     // Additional Matches
     await storage.createMatch({
         sportType: "Football",
