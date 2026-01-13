@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Tv2 } from "lucide-react";
+import { Tv2, Search } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
@@ -18,6 +18,14 @@ export function Navbar() {
             </Link>
 
             <div className="hidden md:flex items-center gap-6 ml-4">
+              <Link 
+                href="/search" 
+                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5"
+                data-testid="link-search"
+              >
+                <Search className="w-4 h-4" />
+                Search
+              </Link>
               <Link 
                 href="/schedule" 
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
