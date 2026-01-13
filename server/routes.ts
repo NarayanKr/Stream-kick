@@ -127,13 +127,22 @@ export async function registerRoutes(
         status: "scheduled"
     });
 
-    await storage.createMatch({
+    const m3 = await storage.createMatch({
         sportType: "Football",
         homeTeam: "Eintracht Frankfurt",
         awayTeam: "VfB Stuttgart",
         startTime: tomorrow,
         competition: "Bundesliga",
         status: "scheduled"
+    });
+
+    await storage.createStream({
+        matchId: m3.id,
+        streamerName: "BundesligaTV",
+        url: "https://example.com/bundesliga1",
+        quality: "1080p",
+        adIntrusiveness: "Low",
+        language: "German"
     });
 
     // Additional Matches
