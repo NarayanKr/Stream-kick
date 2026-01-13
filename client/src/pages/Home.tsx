@@ -28,13 +28,13 @@ export default function Home() {
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-background/90 pointer-events-none"></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-          <div className="max-w-md mx-auto relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-5 w-5 text-muted-foreground" />
+          <div className="max-w-md mx-auto relative group">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-primary">
+              <Search className="h-5 w-5 text-muted-foreground/60" />
             </div>
             <Input 
-              className="pl-10 h-12 bg-background/50 backdrop-blur border-border focus:ring-primary/50 text-base rounded-xl"
-              placeholder="Search teams or competitions..." 
+              className="pl-12 h-14 bg-card/50 backdrop-blur-md border-border/50 focus:border-primary/50 focus:ring-primary/20 text-lg rounded-2xl shadow-sm transition-all duration-200"
+              placeholder="Search teams, leagues or matches..." 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
