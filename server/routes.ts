@@ -138,6 +138,15 @@ export async function registerRoutes(
 
     await storage.createStream({
         matchId: m3.id,
+        streamerName: "PappaHD",
+        url: "https://pappahd.pro/stuttgart-vs-eintracht-frankfurt/",
+        quality: "1080p",
+        adIntrusiveness: "Low",
+        language: "German"
+    });
+
+    await storage.createStream({
+        matchId: m3.id,
         streamerName: "BundesligaTV",
         url: "https://example.com/bundesliga1",
         quality: "1080p",
