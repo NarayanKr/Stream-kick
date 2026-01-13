@@ -127,6 +127,15 @@ export async function registerRoutes(
         status: "scheduled"
     });
 
+    await storage.createMatch({
+        sportType: "Football",
+        homeTeam: "Eintracht Frankfurt",
+        awayTeam: "VfB Stuttgart",
+        startTime: tomorrow,
+        competition: "Bundesliga",
+        status: "scheduled"
+    });
+
     // Additional Matches
     await storage.createMatch({
         sportType: "Football",
