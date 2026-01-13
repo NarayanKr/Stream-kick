@@ -145,6 +145,15 @@ export async function registerRoutes(
         language: "German"
     });
 
+    await storage.createStream({
+        matchId: m3.id,
+        streamerName: "PandasFootball",
+        url: "https://pandasfootball.icu/pcsa559/p1.php",
+        quality: "1080p",
+        adIntrusiveness: "Medium",
+        language: "German"
+    });
+
     // Additional Matches
     await storage.createMatch({
         sportType: "Football",
