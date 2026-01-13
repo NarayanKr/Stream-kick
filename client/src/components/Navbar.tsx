@@ -12,9 +12,14 @@ export function Navbar() {
               <div className="bg-gradient-to-tr from-primary to-emerald-400 p-2 rounded-lg group-hover:scale-110 transition-transform duration-200">
                 <Tv2 className="h-6 w-6 text-white" />
               </div>
-              <span className="text-xl font-bold tracking-tight font-display bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
-                PitchSide
-              </span>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold tracking-tight font-display bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70 leading-none">
+                  PitchSide
+                </span>
+                <span className="text-[10px] font-medium text-primary uppercase tracking-widest mt-0.5 leading-none">
+                  Keep in mind we are in beta!
+                </span>
+              </div>
             </Link>
 
             <div className="hidden md:flex items-center gap-6 ml-4">
