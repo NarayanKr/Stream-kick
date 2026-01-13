@@ -100,42 +100,38 @@ export async function registerRoutes(
     const tomorrow = new Date(today);
     tomorrow.setDate(tomorrow.getDate() + 1);
 
-    const m1 = await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "Real Madrid",
-        awayTeam: "Barcelona",
-        startTime: tomorrow,
-        competition: "La Liga",
-        status: "scheduled"
-    });
+    const matchData = [
+      { sportType: "Football", homeTeam: "Real Madrid", awayTeam: "Barcelona", startTime: tomorrow, competition: "La Liga", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Manchester City", awayTeam: "Liverpool", startTime: today, competition: "Premier League", status: "live" },
+      { sportType: "Football", homeTeam: "Bayern Munich", awayTeam: "Dortmund", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Eintracht Frankfurt", awayTeam: "VfB Stuttgart", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Arsenal", awayTeam: "Chelsea", startTime: new Date(today.getTime() + 2 * 60 * 60 * 1000), competition: "Premier League", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Juventus", awayTeam: "AC Milan", homeLogo: "/images/juventus.jpg", startTime: tomorrow, competition: "Serie A", status: "scheduled" },
+      { sportType: "Football", homeTeam: "PSG", awayTeam: "Marseille", startTime: today, competition: "Ligue 1", status: "live" },
+      { sportType: "Football", homeTeam: "Inter Milan", awayTeam: "Napoli", startTime: new Date(today.getTime() + 24 * 60 * 60 * 1000), competition: "Serie A", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Tottenham", awayTeam: "Newcastle", startTime: new Date(today.getTime() + 48 * 60 * 60 * 1000), competition: "Premier League", status: "scheduled" },
+      { sportType: "Cricket", homeTeam: "India", awayTeam: "Australia", startTime: tomorrow, competition: "ICC Champions Trophy", status: "scheduled" },
+      { sportType: "F1", homeTeam: "Monaco Grand Prix", awayTeam: "Qualifying", startTime: today, competition: "Formula 1", status: "live" }
+    ];
 
-    const m2 = await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "Manchester City",
-        awayTeam: "Liverpool",
-        startTime: today,
-        competition: "Premier League",
-        status: "live"
-    });
+    const createdMatches = [];
+    for (const m of matchData) {
+      const match = await storage.createMatch(m as any);
+      createdMatches.push(match);
+      
+      // Add CrackStreams to every match
+      await storage.createStream({
+        matchId: match.id,
+        streamerName: "CrackStreams",
+        url: "https://crackstreams24.cfd/",
+        quality: "1080p",
+        adIntrusiveness: "Medium",
+        language: "English"
+      });
+    }
 
-    await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "Bayern Munich",
-        awayTeam: "Dortmund",
-        startTime: tomorrow,
-        competition: "Bundesliga",
-        status: "scheduled"
-    });
-
-    const m3 = await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "Eintracht Frankfurt",
-        awayTeam: "VfB Stuttgart",
-        startTime: tomorrow,
-        competition: "Bundesliga",
-        status: "scheduled"
-    });
-
+    // Specific streams for Frankfurt (m3 was 4th in list)
+    const m3 = createdMatches[3];
     await storage.createStream({
         matchId: m3.id,
         streamerName: "PappaHD",
@@ -199,35 +195,8 @@ export async function registerRoutes(
         language: "English"
     });
 
-    // Additional Matches
-    await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "Arsenal",
-        awayTeam: "Chelsea",
-        startTime: new Date(today.getTime() + 2 * 60 * 60 * 1000), // Live soon
-        competition: "Premier League",
-        status: "scheduled"
-    });
-
-    await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "Juventus",
-        awayTeam: "AC Milan",
-        homeLogo: "/images/juventus.jpg",
-        startTime: tomorrow,
-        competition: "Serie A",
-        status: "scheduled"
-    });
-
-    const psgMatch = await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "PSG",
-        awayTeam: "Marseille",
-        startTime: today,
-        competition: "Ligue 1",
-        status: "live"
-    });
-
+    // PSG specific stream
+    const psgMatch = createdMatches[6];
     await storage.createStream({
         matchId: psgMatch.id,
         streamerName: "ESPN",
@@ -245,70 +214,6 @@ export async function registerRoutes(
 </div>`,
         quality: "1080p",
         adIntrusiveness: "Low",
-        language: "English"
-    });
-
-    await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "Inter Milan",
-        awayTeam: "Napoli",
-        startTime: new Date(today.getTime() + 24 * 60 * 60 * 1000),
-        competition: "Serie A",
-        status: "scheduled"
-    });
-
-    await storage.createMatch({
-        sportType: "Football",
-        homeTeam: "Tottenham",
-        awayTeam: "Newcastle",
-        startTime: new Date(today.getTime() + 48 * 60 * 60 * 1000),
-        competition: "Premier League",
-        status: "scheduled"
-    });
-
-    // New non-football matches
-    await storage.createMatch({
-        sportType: "Cricket",
-        homeTeam: "India",
-        awayTeam: "Australia",
-        startTime: tomorrow,
-        competition: "ICC Champions Trophy",
-        status: "scheduled"
-    });
-
-    await storage.createMatch({
-        sportType: "F1",
-        homeTeam: "Monaco Grand Prix",
-        awayTeam: "Qualifying",
-        startTime: today,
-        competition: "Formula 1",
-        status: "live"
-    });
-
-    await storage.createStream({
-        matchId: m1.id,
-        streamerName: "StreamKing",
-        url: "https://example.com/stream1",
-        quality: "1080p",
-        adIntrusiveness: "Low",
-        language: "English"
-    });
-
-    await storage.createStream({
-        matchId: m1.id,
-        streamerName: "SoccerLive",
-        url: "https://example.com/stream2",
-        quality: "720p",
-        adIntrusiveness: "Medium",
-        language: "Spanish"
-    });
-
-    await storage.createStream({
-        matchId: m2.id,
-        streamerName: "EPLFan",
-        url: "https://example.com/stream3",
-        quality: "4k",
-        adIntrusiveness: "High",
         language: "English"
     });
   }
