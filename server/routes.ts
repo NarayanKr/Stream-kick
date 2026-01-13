@@ -101,17 +101,17 @@ export async function registerRoutes(
     tomorrow.setDate(tomorrow.getDate() + 1);
 
     const matchData = [
-      { sportType: "Football", homeTeam: "Real Madrid", awayTeam: "Barcelona", startTime: tomorrow, competition: "La Liga", status: "scheduled" },
-      { sportType: "Football", homeTeam: "Manchester City", awayTeam: "Liverpool", startTime: today, competition: "Premier League", status: "live" },
-      { sportType: "Football", homeTeam: "Bayern Munich", awayTeam: "Dortmund", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
-      { sportType: "Football", homeTeam: "Eintracht Frankfurt", awayTeam: "VfB Stuttgart", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
-      { sportType: "Football", homeTeam: "Arsenal", awayTeam: "Chelsea", startTime: new Date(today.getTime() + 2 * 60 * 60 * 1000), competition: "Premier League", status: "scheduled" },
-      { sportType: "Football", homeTeam: "Juventus", awayTeam: "AC Milan", homeLogo: "/images/juventus.jpg", startTime: tomorrow, competition: "Serie A", status: "scheduled" },
-      { sportType: "Football", homeTeam: "PSG", awayTeam: "Marseille", startTime: today, competition: "Ligue 1", status: "live" },
-      { sportType: "Football", homeTeam: "Inter Milan", awayTeam: "Napoli", startTime: new Date(today.getTime() + 24 * 60 * 60 * 1000), competition: "Serie A", status: "scheduled" },
-      { sportType: "Football", homeTeam: "Tottenham", awayTeam: "Newcastle", startTime: new Date(today.getTime() + 48 * 60 * 60 * 1000), competition: "Premier League", status: "scheduled" },
-      { sportType: "Cricket", homeTeam: "India", awayTeam: "Australia", startTime: tomorrow, competition: "ICC Champions Trophy", status: "scheduled" },
-      { sportType: "F1", homeTeam: "Monaco Grand Prix", awayTeam: "Qualifying", startTime: today, competition: "Formula 1", status: "live" }
+      { sportType: "Football", homeTeam: "Real Madrid", awayTeam: "Barcelona", homeLogo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona.svg", startTime: tomorrow, competition: "La Liga", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Manchester City", awayTeam: "Liverpool", homeLogo: "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg", startTime: today, competition: "Premier League", status: "live" },
+      { sportType: "Football", homeTeam: "Bayern Munich", awayTeam: "Dortmund", homeLogo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Eintracht Frankfurt", awayTeam: "VfB Stuttgart", homeLogo: "https://upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Arsenal", awayTeam: "Chelsea", homeLogo: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg", startTime: new Date(today.getTime() + 2 * 60 * 60 * 1000), competition: "Premier League", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Juventus", awayTeam: "AC Milan", homeLogo: "/images/juventus.jpg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg", startTime: tomorrow, competition: "Serie A", status: "scheduled" },
+      { sportType: "Football", homeTeam: "PSG", awayTeam: "Marseille", homeLogo: "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/d/d7/Olympique_de_Marseille_logo.svg", startTime: today, competition: "Ligue 1", status: "live" },
+      { sportType: "Football", homeTeam: "Inter Milan", awayTeam: "Napoli", homeLogo: "https://upload.wikimedia.org/wikipedia/en/0/05/FC_Internazionale_Milano_2021.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/b/ba/SSC_Napoli_2024.svg", startTime: new Date(today.getTime() + 24 * 60 * 60 * 1000), competition: "Serie A", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Tottenham", awayTeam: "Newcastle", homeLogo: "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg", startTime: new Date(today.getTime() + 48 * 60 * 60 * 1000), competition: "Premier League", status: "scheduled" },
+      { sportType: "Cricket", homeTeam: "India", awayTeam: "Australia", homeLogo: "https://upload.wikimedia.org/wikipedia/en/8/8d/Cricket_India_Crest.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/d/d6/Cricket_Australia_logo.svg", startTime: tomorrow, competition: "ICC Champions Trophy", status: "scheduled" },
+      { sportType: "F1", homeTeam: "Monaco Grand Prix", awayTeam: "Qualifying", homeLogo: "https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg", startTime: today, competition: "Formula 1", status: "live" }
     ];
 
     const createdMatches = [];

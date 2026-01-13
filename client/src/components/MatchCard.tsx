@@ -43,7 +43,10 @@ export function MatchCard({ match }: MatchCardProps) {
           {/* Teams */}
           <div className="flex flex-col items-center gap-4 mb-6">
             <div className="flex w-full items-center justify-between gap-4">
-              <div className="flex-1 text-right">
+              <div className="flex-1 flex flex-col items-end gap-2 text-right">
+                {match.homeLogo && (
+                  <img src={match.homeLogo} alt={match.homeTeam} className="w-10 h-10 object-contain" />
+                )}
                 <h3 className="font-display font-bold text-lg md:text-xl leading-tight text-foreground group-hover:text-primary transition-colors">
                   {match.homeTeam}
                 </h3>
@@ -53,7 +56,10 @@ export function MatchCard({ match }: MatchCardProps) {
                 <span className="text-muted-foreground font-display text-sm font-medium">VS</span>
               </div>
               
-              <div className="flex-1 text-left">
+              <div className="flex-1 flex flex-col items-start gap-2 text-left">
+                {match.awayLogo && (
+                  <img src={match.awayLogo} alt={match.awayTeam} className="w-10 h-10 object-contain" />
+                )}
                 <h3 className="font-display font-bold text-lg md:text-xl leading-tight text-foreground group-hover:text-primary transition-colors">
                   {match.awayTeam}
                 </h3>
