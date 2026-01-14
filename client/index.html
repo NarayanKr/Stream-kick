@@ -11,9 +11,12 @@
   <body>
     <div id="root"></div>
     <script>
-      fetch("https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=4328")
+      fetch("https://www.thesportsdb.com/api/v1/json/fc99d922f20d31c75da6d1c4ae5ef6801a3191e151c2f241273e3e01fc305103/eventsnextleague.php?id=4328")
         .then(res => res.json())
-        .then(data => console.log(data));
+        .then(data => {
+          console.log(data);
+        })
+        .catch(err => console.error(err));
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
