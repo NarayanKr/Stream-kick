@@ -34,6 +34,13 @@ export function Navbar() {
                 Schedule
               </Link>
               <Link 
+                href="/multistream" 
+                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                data-testid="link-multistream"
+              >
+                Multi Stream
+              </Link>
+              <Link 
                 href="/status" 
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
                 data-testid="link-status"
