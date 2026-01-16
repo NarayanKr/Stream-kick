@@ -8,7 +8,6 @@ import Schedule from "@/pages/Schedule";
 import Status from "@/pages/Status";
 import Feedback from "@/pages/Feedback";
 import MatchDetails from "@/pages/MatchDetails";
-import MultiStream from "@/pages/MultiStream";
 import NotFound from "@/pages/not-found";
 
 import { ThemeProvider } from "@/hooks/use-theme";
@@ -18,7 +17,6 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/schedule" component={Schedule} />
-      <Route path="/multistream" component={MultiStream} />
       <Route path="/status" component={Status} />
       <Route path="/feedback" component={Feedback} />
       <Route path="/match/:id" component={MatchDetails} />

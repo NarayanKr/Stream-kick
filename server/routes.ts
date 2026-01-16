@@ -101,10 +101,10 @@ export async function registerRoutes(
     tomorrow.setDate(tomorrow.getDate() + 1);
 
     const matchData = [
-      { sportType: "Football", homeTeam: "Eintracht Frankfurt", awayTeam: "VfB Stuttgart", homeLogo: "https://upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
       { sportType: "Football", homeTeam: "Real Madrid", awayTeam: "Barcelona", homeLogo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona.svg", startTime: tomorrow, competition: "La Liga", status: "scheduled" },
       { sportType: "Football", homeTeam: "Manchester City", awayTeam: "Liverpool", homeLogo: "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg", startTime: today, competition: "Premier League", status: "live" },
       { sportType: "Football", homeTeam: "Bayern Munich", awayTeam: "Dortmund", homeLogo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
+      { sportType: "Football", homeTeam: "Eintracht Frankfurt", awayTeam: "VfB Stuttgart", homeLogo: "https://upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg", startTime: tomorrow, competition: "Bundesliga", status: "scheduled" },
       { sportType: "Football", homeTeam: "Arsenal", awayTeam: "Chelsea", homeLogo: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg", startTime: new Date(today.getTime() + 2 * 60 * 60 * 1000), competition: "Premier League", status: "scheduled" },
       { sportType: "Football", homeTeam: "Juventus", awayTeam: "AC Milan", homeLogo: "/images/juventus.jpg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg", startTime: tomorrow, competition: "Serie A", status: "scheduled" },
       { sportType: "Football", homeTeam: "PSG", awayTeam: "Marseille", homeLogo: "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/d/d7/Olympique_de_Marseille_logo.svg", startTime: today, competition: "Ligue 1", status: "live" },
@@ -128,8 +128,8 @@ export async function registerRoutes(
       });
     }
 
-    // Specific streams for Frankfurt (now 1st in list)
-    const m3 = createdMatches[0];
+    // Specific streams for Frankfurt (m3 was 4th in list)
+    const m3 = createdMatches[3];
     await storage.createStream({
         matchId: m3.id,
         streamerName: "PappaHD",

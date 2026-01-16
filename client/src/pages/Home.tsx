@@ -22,19 +22,26 @@ export default function Home() {
     <div className="min-h-screen bg-background pb-12">
       <Navbar />
       
-      {/* Search Section */}
+      {/* Hero Section */}
       <div className="relative overflow-hidden bg-card border-b border-border mb-8">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-background/90 pointer-events-none"></div>
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-          <div className="max-w-md mx-auto relative group">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-primary">
-              <Search className="h-5 w-5 text-muted-foreground/60" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
+          <h1 className="text-4xl md:text-6xl font-display font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/60">
+            Never Miss a Kickoff
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+            The premium aggregator for high-quality football streams. Find verified links, ad-ratings, and community upvotes.
+          </p>
+          
+          <div className="max-w-md mx-auto relative">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <Search className="h-5 w-5 text-muted-foreground" />
             </div>
             <Input 
-              className="pl-12 h-14 bg-card/50 backdrop-blur-md border-border/50 focus:border-primary/50 focus:ring-primary/20 text-lg rounded-2xl shadow-sm transition-all duration-200"
-              placeholder="Search teams, leagues or matches..." 
+              className="pl-10 h-12 bg-background/50 backdrop-blur border-border focus:ring-primary/50 text-base rounded-xl"
+              placeholder="Search teams or competitions..." 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
