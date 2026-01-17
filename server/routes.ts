@@ -109,7 +109,8 @@ export async function registerRoutes(
       { sportType: "Football", homeTeam: "Juventus", awayTeam: "AC Milan", homeLogo: "/images/juventus.jpg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg", startTime: tomorrow, competition: "Serie A", status: "scheduled" },
       { sportType: "Football", homeTeam: "PSG", awayTeam: "Marseille", homeLogo: "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/d/d7/Olympique_de_Marseille_logo.svg", startTime: today, competition: "Ligue 1", status: "live" },
       { sportType: "Football", homeTeam: "Tottenham", awayTeam: "Newcastle", homeLogo: "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg", startTime: new Date(today.getTime() + 48 * 60 * 60 * 1000), competition: "Premier League", status: "scheduled" },
-      { sportType: "F1", homeTeam: "Monaco Grand Prix", awayTeam: "Qualifying", homeLogo: "https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg", startTime: today, competition: "Formula 1", status: "live" }
+      { sportType: "F1", homeTeam: "Monaco Grand Prix", awayTeam: "Qualifying", homeLogo: "https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg", startTime: today, competition: "Formula 1", status: "live" },
+      { sportType: "Football", homeTeam: "Adelaide United", awayTeam: "Melbourne Victory", homeLogo: "https://upload.wikimedia.org/wikipedia/en/2/29/Adelaide_United_FC_logo.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/1/15/Melbourne_Victory_FC_logo.svg", startTime: today, competition: "A-League", status: "live" }
     ];
 
     const createdMatches = [];
@@ -127,6 +128,17 @@ export async function registerRoutes(
         language: "English"
       });
     }
+
+    // Specific stream for Adelaide United vs Melbourne Victory
+    const adelaideMatch = createdMatches[createdMatches.length - 1];
+    await storage.createStream({
+      matchId: adelaideMatch.id,
+      streamerName: "WatchFooty",
+      url: "https://www.watchfooty.st/en/stream/758491/adelaide-united-melbourne-victory/easy/1",
+      quality: "1080p",
+      adIntrusiveness: "Low",
+      language: "English"
+    });
 
     // Specific streams for Frankfurt (m3 was 4th in list)
     const m3 = createdMatches[3];
