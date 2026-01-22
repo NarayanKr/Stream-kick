@@ -97,8 +97,10 @@ export async function registerRoutes(
   const matches = await storage.getMatches();
   if (matches.length === 0) {
     const today = new Date();
+    today.setHours(14, 0, 0, 0); // Set to a consistent afternoon time for live matches
     const tomorrow = new Date(today);
     tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setHours(20, 0, 0, 0); // Set to evening time for scheduled matches
 
     const matchData = [
       { sportType: "Football", homeTeam: "Real Madrid", awayTeam: "Barcelona", homeLogo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg", awayLogo: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona.svg", startTime: tomorrow, competition: "La Liga", status: "scheduled" },
